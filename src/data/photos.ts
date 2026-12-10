@@ -76,8 +76,8 @@ export const CATS: { id: "all" | Cat; label: string }[] = [
 
 // To add photos: upload the file to public/images/gallery/, then add one line here.
 export const GALLERY: GalleryItem[] = [
-  c("lake", P.g9),
   c("fishing", P.fish06),
+  c("lake", P.g9),
   c("lake", P.g1),
   c("stay", P.dd10),
   c("hiking", P.hike03),
