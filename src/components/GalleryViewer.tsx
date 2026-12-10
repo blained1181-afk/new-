@@ -60,21 +60,16 @@ export default function GalleryViewer({ photos }: { photos: GalleryItem[] }) {
       {shown.map((k) => {
         const p = photos[k];
         const tall = p.h > p.w * 1.02;
-        const cap = tall ? 1.7 : 2.6;
         return (
           <div key={p.src} className={`gv-slide${k === i ? " on" : ""}`} aria-hidden={k !== i}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="gv-bg" src={p.src} alt="" draggable={false} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              className="gv-photo"
+              className={`gv-photo ${tall ? "portrait" : "landscape"}`}
               src={p.src}
               alt={k === i ? p.alt : ""}
               draggable={false}
-              style={{
-                maxWidth: `min(94vw, ${Math.round(p.w * cap)}px)`,
-                maxHeight: `min(100%, ${Math.round(p.h * cap)}px)`,
-              }}
             />
           </div>
         );
