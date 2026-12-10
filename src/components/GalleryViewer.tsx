@@ -65,15 +65,30 @@ export default function GalleryViewer({ photos }: { photos: GalleryItem[] }) {
         <button type="button" className="gv-btn prev" onClick={() => go(i - 1)} aria-label="Previous photo">
           <ChevronIcon dir="left" size={26} />
         </button>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          key={cur.src}
-          className="gv-main"
-          src={cur.src}
-          alt={cur.alt}
-          draggable={false}
-          style={{ maxWidth: `min(92vw, ${Math.round(cur.w * 2.6)}px)`, aspectRatio: `${cur.w} / ${cur.h}` }}
-        />
+       {cur.h > cur.w * 1.02 ? (
+  <div className="gv-tall" key={cur.src}>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img className="gv-tall-bg" src={cur.src} alt="" draggable={false} />
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img
+      className="gv-tall-main"
+      src={cur.src}
+      alt={cur.alt}
+      draggable={false}
+      style={{ height: `min(calc(100% - 1.6rem), ${Math.round(cur.h * 1.7)}px)`, maxWidth: `${Math.round(cur.w * 1.7)}px` }}
+    />
+  </div>
+) : (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img
+    key={cur.src}
+    className="gv-main"
+    src={cur.src}
+    alt={cur.alt}
+    draggable={false}
+    style={{ maxWidth: `min(92vw, ${Math.round(cur.w * 2.6)}px)`, aspectRatio: `${cur.w} / ${cur.h}` }}
+  />
+)}
         <button type="button" className="gv-btn next" onClick={() => go(i + 1)} aria-label="Next photo">
           <ChevronIcon dir="right" size={26} />
         </button>
