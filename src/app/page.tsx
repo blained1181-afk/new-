@@ -10,7 +10,7 @@ export default function Home() {
       {/* hero */}
       <section className="hero">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="hero-img" src={P.g9.src} alt="" fetchPriority="high" />
+        <img className="hero-img" src={P.fish08.src} alt="" fetchPriority="high" />
         <div className="hero-scrim" aria-hidden="true" />
         <div className="hero-copy">
           <p className="kicker">WORLD HERITAGE SITE • SOUTHERN DRAKENSBERG • UNDERBERG • SOUTH AFRICA</p>

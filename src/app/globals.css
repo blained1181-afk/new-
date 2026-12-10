@@ -88,10 +88,11 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 640; line-height: 1.
 .hero-img, .banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
 @media (prefers-reduced-motion: no-preference) { .hero-img { animation: drift 24s ease-out both; } }
 @keyframes drift { from { transform: scale(1.1); } to { transform: scale(1); } }
-.hero-scrim { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(14,18,14,.72) 0%, rgba(14,18,14,.18) 55%, rgba(14,18,14,.12) 100%); }
-.hero-copy { position: absolute; left: clamp(1.25rem, 6vw, 6rem); right: clamp(1.25rem, 6vw, 6rem); bottom: clamp(3rem, 9vh, 6rem); max-width: 60rem; }
+.hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,16,22,.62) 0%, rgba(10,16,22,.3) 38%, rgba(10,16,22,.05) 62%, rgba(10,16,22,.35) 100%); }
+.hero-copy { position: absolute; left: clamp(1.25rem, 6vw, 6rem); right: clamp(1.25rem, 6vw, 6rem); top: clamp(2.5rem, 11vh, 6.5rem); max-width: 62rem; }
+.banner .hero-copy { top: auto; bottom: clamp(2rem, 8vh, 4rem); }
 .kicker { font-size: clamp(.68rem, 1.1vw, .85rem); letter-spacing: .2em; font-weight: 600; margin: 0 0 1.1rem; opacity: .92; }
-.hero h1, .banner h1 { font-size: clamp(2.6rem, 7.4vw, 6.6rem); line-height: .98; margin: 0 0 1.4rem; text-shadow: 0 2px 30px rgba(0,0,0,.35); }
+.hero h1, .banner h1 { font-size: clamp(2.5rem, 6.4vw, 5.8rem); line-height: .98; margin: 0 0 1.4rem; text-shadow: 0 2px 30px rgba(0,0,0,.35); }
 .banner h1 { font-size: clamp(2.2rem, 5.6vw, 4.8rem); }
 .hero h1 em { display: block; font-style: italic; font-weight: 400; color: #f0dcae; }
 .banner .sub { max-width: 40rem; font-size: clamp(1rem, 1.5vw, 1.25rem); opacity: .95; margin: 0; }
@@ -223,7 +224,10 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 640; line-height: 1.
 .gv-slide { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
 .gv-slide.on { opacity: 1; }
 .gv-bg { position: absolute; inset: -8%; width: 116%; height: 116%; max-width: none; object-fit: cover; filter: blur(38px) saturate(1.25) brightness(.7); }
-.gv-photo { position: relative; z-index: 1; width: auto; height: auto; max-width: 94vw; object-fit: contain; }
+.gv-photo { position: relative; z-index: 1; object-fit: cover; object-position: 50% 42%; --room: calc(100svh - var(--head) - 7.5rem); }
+/* every landscape is the same 3:2 size, every portrait the same 3:4 size */
+.gv-photo.landscape { aspect-ratio: 3 / 2; width: min(92vw, calc(var(--room) * 1.5)); height: auto; }
+.gv-photo.portrait { aspect-ratio: 3 / 4; width: min(92vw, calc(var(--room) * .75)); height: auto; }
 .gv-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 3.4rem; height: 3.4rem; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; backdrop-filter: blur(8px); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; opacity: .75; transition: opacity .2s, background .2s; }
 .gv-btn:hover { opacity: 1; background: rgba(255,255,255,.3); }
 .gv-btn.prev { left: clamp(.6rem, 2vw, 1.6rem); } .gv-btn.next { right: clamp(.6rem, 2vw, 1.6rem); }
